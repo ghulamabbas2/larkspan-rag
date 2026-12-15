@@ -1,0 +1,89 @@
+# RAG: Retrieval-Augmented Generation, Measured & Production-Ready
+
+The code for the course. Every example uses the data of **Larkspan**, a company that sells project-management and helpdesk software.
+
+## Setup (once)
+
+You need **uv**, **Docker Desktop** and **git**.
+
+```bash
+git clone <this repo's link> larkspan
+cd larkspan
+uv sync                          # installs Python 3.12 and every library at the tested versions
+cp .env.example .env             # then paste your API keys into .env
+docker compose up -d             # starts Qdrant and Postgres
+uv run python tools/check_setup.py
+```
+
+On Windows (PowerShell), use `copy .env.example .env` instead of `cp`.
+
+`check_setup.py` makes no API calls. Add `--live` to also test your keys with one tiny request each (a fraction of a cent).
+
+**Only have one API key?**
+- No Anthropic key: set `LLM_PROVIDER=openai` in `.env`.
+- No OpenAI key: set `EMBED_PROVIDER=local` in `.env`. Embeddings then run on your machine for free (a model of about 67 MB downloads the first time).
+
+## Code for each section
+
+Each section of the course that has code has its own branch. A branch holds the code as it is at the end of that section, with one commit per lecture.
+
+```bash
+git checkout get-set-up          # the code at the end of the "Get set up" section
+git checkout main                # the finished course code
+```
+
+Stuck halfway through a section? Look at the commits on that section's branch (`git log --oneline`). Each commit is one lecture, named after it.
+
+| Udemy section | Section | Branch |
+|---|---|---|
+| 2 | Get set up | [`get-set-up`](https://github.com/ghulamabbas2/larkspan-rag/tree/get-set-up) |
+| 3 | LLM essentials crash course | [`llm-essentials-crash-course`](https://github.com/ghulamabbas2/larkspan-rag/tree/llm-essentials-crash-course) |
+| 4 | Vector search crash course | [`vector-search-crash-course`](https://github.com/ghulamabbas2/larkspan-rag/tree/vector-search-crash-course) |
+| 5 | RAG from zero | [`rag-from-zero`](https://github.com/ghulamabbas2/larkspan-rag/tree/rag-from-zero) |
+| 6 | Ingestion: documents and chunking | [`ingestion-documents-and-chunking`](https://github.com/ghulamabbas2/larkspan-rag/tree/ingestion-documents-and-chunking) |
+| 7 | Answers you can trust | [`answers-you-can-trust`](https://github.com/ghulamabbas2/larkspan-rag/tree/answers-you-can-trust) |
+| 8 | Better retrieval | [`better-retrieval`](https://github.com/ghulamabbas2/larkspan-rag/tree/better-retrieval) |
+| 9 | Evaluating and operating RAG | [`evaluating-and-operating-rag`](https://github.com/ghulamabbas2/larkspan-rag/tree/evaluating-and-operating-rag) |
+| 10 | Advanced RAG patterns | [`advanced-rag-patterns`](https://github.com/ghulamabbas2/larkspan-rag/tree/advanced-rag-patterns) |
+| 11 | Project: Larkspan Knowledge Assistant | [`project-larkspan-knowledge-assistant`](https://github.com/ghulamabbas2/larkspan-rag/tree/project-larkspan-knowledge-assistant) |
+| | The finished course code | [`main`](https://github.com/ghulamabbas2/larkspan-rag/tree/main) |
+
+## The knowledge assistant (the project at the end of the course)
+
+```bash
+uv run fastapi dev -e rag.assistant.app:app   # then open http://127.0.0.1:8000
+```
+
+## What's where
+
+| Folder | What it is |
+|---|---|
+| `data/larkspan/` | 50 customers, 5,000 support tickets, error codes, and the help centre's articles, release notes and PDFs |
+| `eval/` | The right answers we use later to score search and answer quality |
+| `settings.py` | Reads your `.env` file: models, database addresses |
+| `tools/` | The setup check and the tools that made the dataset |
+| `tests/` | `uv run pytest` runs them (free: no API calls are made, but your keys must be in `.env`) |
+
+## Costs
+
+Prices are per 1 million tokens, checked on 2026-11-03, for prompts up to 100K tokens (claude-haiku-5-5 costs more above that, gpt-6-luna above 272K). The models are set in `.env`.
+
+| Model | Used for | Input | Output |
+|---|---|---|---|
+| claude-haiku-5-5 | chat (default) | $0.10 | $0.50 |
+| gpt-6-luna | chat (alternative) | $0.10 | $0.50 |
+| text-embedding-3-small | embeddings | $0.02 | n/a |
+
+Embedding all 5,000 tickets used 125,122 tokens on a real run (each different text is sent once), which is about a quarter of a cent with text-embedding-3-small.
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `uv: command not found` | Open a new terminal after installing uv. |
+| `Cannot connect to the Docker daemon` | Start Docker Desktop and wait until it says it's running. |
+| Windows: `WSL 2 installation is incomplete` | Run `wsl --install` in PowerShell as Administrator, restart, then start Docker Desktop. |
+| `FATAL: role "larkspan" does not exist` | Another Postgres on your computer (for example Postgres.app) answers on port 5432 before ours. Quit it, or change `"5432:5432"` to `"5433:5432"` in docker-compose.yml and the port in `DATABASE_URL` in .env. `uv run python tools/check_setup.py` tells you which case you're in. |
+| `port is already allocated` (5432) | Another Postgres is running. Stop it, or change `"5432:5432"` to `"5433:5432"` in docker-compose.yml and update `DATABASE_URL` in .env. |
+| `.env` keys not found | The file must be named exactly `.env` (not `.env.txt`) in the repo's top folder. |
+| `AuthenticationError` / 401 | Copy the key again into .env, with no quotes or spaces. |
+| `git checkout` refuses because of local changes | Run `git stash` to put your changes aside, then check out the branch. |

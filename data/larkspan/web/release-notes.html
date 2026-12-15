@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release notes | Larkspan</title>
+<link rel="stylesheet" href="/assets/site.css">
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function track(event) { window.dataLayer.push({ event: event, page: "release-notes" }); }
+  track("page_view");
+</script>
+</head>
+<body>
+<div class="cookie-banner" id="cookies">
+  We use cookies to understand how people use our website. <button onclick="document.getElementById('cookies').remove()">Accept all</button> <a href="/cookies">Cookie settings</a>
+</div>
+
+<header class="site-header">
+  <a class="logo" href="/">Larkspan</a>
+  <nav>
+    <a href="/product">Product</a>
+    <a href="/pricing">Pricing</a>
+    <a href="/customers">Customers</a>
+    <a href="/help">Help centre</a>
+    <a href="/release-notes" aria-current="page">Release notes</a>
+    <a class="button" href="/signup">Start free trial</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Release notes</h1>
+  <p class="intro">What's new in Larkspan. We release new features every month. Mobile app updates arrive in the App Store and Google Play a few days later.</p>
+
+  <article id="2026-10">
+    <h2>October 2026</h2>
+    <h3>Rotate webhook secrets without downtime</h3>
+    <p>Until now, clicking "Rotate secret" stopped the old secret at once. You can now choose "Rotate with overlap": the old and new secrets both work for 24 hours, so you have time to update your server. The plain "Rotate secret" button still stops the old secret straight away.</p>
+    <h3>Ticket merge</h3>
+    <p>Agents can merge two tickets from the same customer into one. Open a ticket, choose More &gt; Merge, and pick the other ticket. Replies from both tickets are kept in one conversation.</p>
+  </article>
+
+  <article id="2026-09">
+    <h2>September 2026</h2>
+    <h3>Swimlanes on boards</h3>
+    <p>Boards can now be split into horizontal swimlanes, one per assignee or per priority. Turn them on in the board's View menu under Group by. Each swimlane shows its own task count.</p>
+    <h3>Automation run history</h3>
+    <p>Every automation rule now has a History tab that lists its last 500 runs, with the task it ran on and whether the action succeeded. Use it to see why a rule did or didn't fire.</p>
+  </article>
+
+  <article id="2026-08">
+    <h2>August 2026</h2>
+    <h3>Business-hours calendars for SLA policies</h3>
+    <p>SLA policies in the helpdesk can now use a business-hours calendar instead of 24/7 hours. Set your working days, opening hours and public holidays under Helpdesk settings &gt; Calendars, then pick the calendar in each SLA policy. Policies created before this release keep using 24/7 hours until you change them.</p>
+    <h3>Faster boards</h3>
+    <p>Boards with many archived tasks load faster when "Hide archived" is on. Archived tasks are now skipped on the server instead of being hidden in your browser.</p>
+  </article>
+
+  <article id="2026-07">
+    <h2>July 2026</h2>
+    <h3>Dark mode</h3>
+    <p>The web app now has a dark theme. Choose Light, Dark or "Match my computer" under Profile &gt; Appearance. The mobile app follows your phone's setting.</p>
+    <h3>Keyboard shortcuts for tickets</h3>
+    <p>Agents can answer tickets without the mouse: R to reply, N for an internal note, and Shift+S to set the status. Press ? on any page to see every shortcut.</p>
+  </article>
+
+  <article id="2026-06">
+    <h2>June 2026</h2>
+    <h3>Workspace export in the background</h3>
+    <p>Full workspace exports on the Enterprise plan now run in the background. You get an email with a download link when the export is ready, and the link works for 7 days.</p>
+    <h3>Offline attachments in the mobile app</h3>
+    <p>The mobile app now keeps the attachments of your starred tasks on your phone, so you can open them offline.</p>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div><a href="/about">About</a> · <a href="/careers">Careers</a> · <a href="/legal/terms">Terms</a> · <a href="/legal/privacy">Privacy</a> · <a href="/status">Status</a></div>
+  <div>© 2026 Larkspan. All rights reserved.</div>
+</footer>
+<script src="/assets/site.js"></script>
+</body>
+</html>
